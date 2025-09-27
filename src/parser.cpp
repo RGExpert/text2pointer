@@ -80,29 +80,29 @@ void Parser::point_to() {
         advance();
     }
 
-        if (opt_match(ARRAY)) {
-            m_code = "(" + m_code + ")";
-            advance();
+    if (opt_match(ARRAY)) {
+        m_code = "(" + m_code + ")";
+        advance();
 
-            must_match(OF);
-            advance();
+        must_match(OF);
+        advance();
 
-            array_of();
+        array_of();
 
-            return;
-        }
+        return;
+    }
 
-        if (opt_match(POINTER)) {
-            m_code = "*" + m_code;
-            advance();
+    if (opt_match(POINTER)) {
+        m_code = "*" + m_code;
+        advance();
 
-            must_match(TO);
-            advance();
+        must_match(TO);
+        advance();
 
-            point_to();
+        point_to();
 
-            return;
-        }
+        return;
+    }
 
 
     if (opt_match(FUNCTION)) {
@@ -113,6 +113,10 @@ void Parser::point_to() {
 
         must_match(RETURN);
         advance();
+
+        if (opt_match(AN)) {
+            advance();
+        }
 
         m_code = "(" + m_code +")()";
 

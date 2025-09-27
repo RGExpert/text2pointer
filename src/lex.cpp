@@ -49,6 +49,7 @@ const std::unordered_map<std::string_view, TokenType> tokenMap = {
 
     {"that", THAT},
     {"return", RETURN},
+    {"returns", RETURN},
 
     {"type", TYPE},
 
