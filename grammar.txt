@@ -1,0 +1,26 @@
+x is a pointer to an array of 10 pointers to functions that return int.
+y is an array of 10 floats.
+z is a pointer to a struct of type a_struct.
+
+parse       -> varname 'is' type
+
+type        -> an pointer 'to' point_to
+             | an array 'of' array_of
+
+
+point_to    -> typename
+             | [an] 'struct' 'of' 'type' NAME
+             | [an] 'functions' 'that' 'return' typename
+             | [an] 'array' 'of' array_of
+			 | [an] 'pointer' 'to' point_to
+
+array_of    -> NUM typename
+
+typename    -> "int"
+             | "float"
+             | pointer 'to' point_to
+
+
+
+
+
