@@ -120,28 +120,9 @@ void Parser::point_to() {
 
         m_code = "(" + m_code +")()";
 
-        type_name();
+        point_to();
         return;
     }
-
-    type_name();
-    return;
-
-    return;
-}
-
-void Parser::array_of() {
-
-    must_match(NUMBER);
-    m_code += "[" + getToken() + "]";
-    advance();
-
-    type_name();
-
-    return;
-}
-
-void Parser::type_name() {
 
     if (opt_match(STRUCT)) {
         advance();
@@ -152,27 +133,24 @@ void Parser::type_name() {
         must_match(TYPE);
         advance();
 
-        type_name();
-        m_code = "struct " + m_code;
-        return;
-    }
-
-    if (opt_match(POINTER)) {
-        m_code = "*" + m_code;
-        advance();
-
-        must_match(TO);
-        advance();
-
         point_to();
-
+        m_code = "struct " + m_code;
         return;
     }
 
     must_match(VARNAME);
 
     m_code = getToken() + " " + m_code;
-
     return;
 }
 
+void Parser::array_of() {
+
+    must_match(NUMBER);
+    m_code += "[" + getToken() + "]";
+    advance();
+
+    point_to();
+
+    return;
+}

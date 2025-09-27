@@ -23,7 +23,6 @@ private:
     void type();
     void point_to();
     void array_of();
-    void type_name();
     std::string getToken();
 
 };

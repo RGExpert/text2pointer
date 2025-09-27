@@ -8,17 +8,14 @@ type        -> an pointer 'to' point_to
              | an array 'of' array_of
 
 
-point_to    -> typename
-             | [an] 'struct' 'of' 'type' NAME
-             | [an] 'functions' 'that' 'return' typename
+point_to    -> VARNAME
+             | [an] 'struct' 'of' 'type' point_to
+             | [an] 'functions' 'that' 'return' point_to
              | [an] 'array' 'of' array_of
 			 | [an] 'pointer' 'to' point_to
 
-array_of    -> NUM typename
+array_of    -> NUM point_to
 
-typename    -> "int"
-             | "float"
-             | pointer 'to' point_to
 
 
 
