@@ -13,7 +13,7 @@ void printall(std::string_view string) {
     }
 }
 
-void run_tests(bool print_result = 0) {
+void run_tests(bool verbose=false) {
     constexpr std::array tests = {
         "y is an array of 10 floats",
         "v is a pointer to an pointer to int",
@@ -29,8 +29,9 @@ void run_tests(bool print_result = 0) {
     for (size_t i = 0; i < tests.size(); ++i) {
         parser.parse_string(tests[i]);
         std::cout << "Test " << i <<" passed!\n";
-        if (print_result) {
-            std::cout << "Code generated: " << parser.get_code() << "\n\n";
+        if (verbose) {
+            std::cout << "Input : " << tests[i] <<'\n';
+            std::cout << "Output: " << parser.get_code() << "\n\n";
         }
     }
 
@@ -54,22 +55,22 @@ void run_interactive() {
 }
 
 int main(int argc, char* argv[]) {
-    bool test = false;
+    bool verbose = false;
     bool print_result = false;
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
 
         if (arg == "-t") {
-            test = true;
+            verbose = true;
         }
 
-        if (arg == "-p") {
+        if (arg == "-v") {
             print_result = true;
         }
     }
 
-    if (test) {
+    if (verbose) {
         run_tests(print_result);
     } else {
         run_interactive();
