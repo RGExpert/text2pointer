@@ -1,6 +1,7 @@
 # text2pointer
 
 A Small **recursive-descent source-to-source** compiler that converts natural language pointer descriptions into valid C declarations.
+
 Parses a simple English-like DSL describing pointers, arrays, functions, and structs, and outputs the equivalent C type declaration.
 
 --- 
