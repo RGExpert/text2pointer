@@ -1,17 +1,7 @@
-#include "lex.h"
 #include "parser.h"
 #include <array>
 #include <iostream>
 #include <string_view>
-
-void printall(std::string_view string) {
-    Lex lex {string};
-
-    while (!lex.match(EOI)) {
-        std::cout << lex.m_yytext << '\n';
-        lex.advance();
-    }
-}
 
 void run_tests(bool verbose=false) {
     constexpr std::array tests = {
